@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  width: 240px;
+  min-height: 280px;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 16px;
+  gap: 12px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.countdown {
+  font-size: 52px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.countdown.chirping {
+  color: #f0a500;
+  animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.5; }
+}
+
+.status {
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  height: 14px;
+}
+
+.status.running {
+  color: #4caf7d;
+}
+
+.status.chirping {
+  color: #f0a500;
+}
+
+.field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 11px;
+  color: #888;
+}
+
+.field input {
+  width: 100%;
+  background: #2a2a4a;
+  border: 1px solid #3a3a6a;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 15px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field input:focus {
+  border-color: #6060cc;
+}
+
+.field input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  padding: 9px 0;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #5c5ccc;
+  color: #fff;
+}
+
+.btn-primary:not(:disabled):hover {
+  background: #6868e0;
+}
+
+.btn-secondary {
+  background: #2a2a4a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a6a;
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: #3a3a5a;
+}
+
+.setting {
+  width: 100%;
+  padding-top: 4px;
+  border-top: 1px solid #2a2a4a;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #aaa;
+  user-select: none;
+}
+
+.toggle-label input[type='checkbox'] {
+  accent-color: #5c5ccc;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
